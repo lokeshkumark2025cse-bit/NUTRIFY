@@ -1,0 +1,29 @@
+1.Decide No Of Users
+
+2.Decide No Of Routes For Each Users  
+     /Register,/Login ===>Common for ALL
+     /Track           ===>To Track All Food Eaten
+     /addFood         ===>Add the Item in DB(User)
+     /foods           ===>To Display All Food Items
+     /foods/:name     ===> Search For Specific Food 
+     /Track/:date     ===>Display Food Eaten on Specific date
+
+3.Deciding Methods For Each Routes
+    /Register    --->Post(Store Data in DB)
+    /Login       --->Get(Verify the Data entered, with DB)
+    /addFood     --->Post(Add Food Items)
+    /foods       --->Get
+    /foods/:name  --->Get(specific)
+    /Track       --->Post(Get all Eaten Foods)
+    /Track:date   --->Get(specific)
+    
+4.Deciding Security For Each Routes
+    PUBLIC API(Anyone can access) :Register,Login          -------->JWT Token Based Authentication
+    PRIVATE API(Accessible to those who have Account):  Track,addFood,foods,foods/:name,Track/:date     ---->JWT Token Based Authentication
+
+    JWT:JSON Web Tokens
+
+5.Deciding Database Collections
+          1. Users Collection     --->To Store User Data
+          2. Food Collection      --->To Store Food eaten by Users
+          3. FoodItems Collection --->To Store All Food Items

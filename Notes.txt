@@ -1,0 +1,14 @@
+1.Initializing Node Pakage Manger         -->npm init
+
+2:Run Project:
+     ->npm i     :NPM Install
+     ->Install neede Modules(Dependencies):
+        ->npm i express
+        ->npm i mongoose
+        ->npm i jsonwebtoken
+        ->npm i bcryptjs
+        ->npm i nodemon
+
+3:Create Entry Point File: index.js
+
+

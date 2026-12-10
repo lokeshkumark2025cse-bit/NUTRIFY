@@ -1,0 +1,25 @@
+{
+  "name": "nutrify",
+  "version": "1.0.0",
+  "description": "A Nutrition Tracker App which is going to help the users to track and maintain the Diet",
+  "license": "ISC",
+  "author": "Lokesh",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "modules": "^0.4.0",
+    "mongoose": "^9.13.4",
+    "nodemon": "^3.1.14"
+  }
+}
