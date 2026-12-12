@@ -148,6 +148,15 @@
   color: rgba(184, 201, 212, 0.58);
 }
 
+.pill-select {
+  cursor: pointer;
+}
+
+.pill-select option {
+  background-color: #0d1e31;
+  color: #f2f7fa;
+}
+
 .toggle-password-btn {
   display: inline-flex;
   align-items: center;

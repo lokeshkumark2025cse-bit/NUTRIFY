@@ -92,7 +92,7 @@ export async function registerApi(userData) {
     Password: userData.Password,
     Height: userData.Height,
     Weight: userData.Weight,
-    Role: 'User',
+    Role: userData.Role || 'User',
   })
   return response.data
 }
@@ -135,6 +135,6 @@ export async function fetchAllUsersAdmin() {
 }
 
 export async function addFoodAdmin(foodPayload) {
-  const response = await apiClient.post('/addfood', foodPayload)
+  const response = await apiClient.post('/api/foods/addNewFood', foodPayload)
   return response.data
 }

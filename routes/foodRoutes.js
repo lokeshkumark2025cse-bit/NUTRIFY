@@ -7,7 +7,7 @@ const {middleware,adminMiddleware}=require('../middlewares/Authmiddleware')
 
 router.get("/foods",middleware,Foods)
 router.get("/foods/:name",middleware,Search)
-router.get("addNewFood",middleware,adminMiddleware,AddNewFood)
+router.post("/addNewFood",middleware,adminMiddleware,AddNewFood)
 
 module.exports=router;
 

@@ -27,6 +27,7 @@ const registerSchema = z.object({
   Weight: z.coerce
     .number({ invalid_type_error: 'Weight is required' })
     .min(1, 'Weight is required'),
+  Role: z.enum(['User', 'Admin']).default('User'),
 })
 
 function Register({ onSwitchToLogin }) {
@@ -41,6 +42,9 @@ function Register({ onSwitchToLogin }) {
     formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(registerSchema),
+    defaultValues: {
+      Role: 'User',
+    },
   })
 
   const [watchedName, watchedAge, watchedEmail, watchedPassword, watchedHeight, watchedWeight] =
@@ -265,24 +269,46 @@ function Register({ onSwitchToLogin }) {
                   </div>
                 </div>
 
-                <div className="field-block">
-                  <div className={`pill-input-wrap ${errors.Weight ? 'has-error' : ''}`}>
-                    <span className="input-icon-box" aria-hidden="true">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M6 18h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2Z" />
-                        <path d="M12 10v4" />
-                      </svg>
-                    </span>
-                    <input
-                      type="number"
-                      id="weight"
-                      aria-label="Weight in kg"
-                      placeholder="Weight (kg)"
-                      className="pill-input"
-                      {...register('Weight')}
-                    />
+                <div className="field-row-2">
+                  <div className="field-block">
+                    <div className={`pill-input-wrap ${errors.Weight ? 'has-error' : ''}`}>
+                      <span className="input-icon-box" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M6 18h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2Z" />
+                          <path d="M12 10v4" />
+                        </svg>
+                      </span>
+                      <input
+                        type="number"
+                        id="weight"
+                        aria-label="Weight in kg"
+                        placeholder="Weight (kg)"
+                        className="pill-input"
+                        {...register('Weight')}
+                      />
+                    </div>
+                    {errors.Weight && <p className="field-error">{errors.Weight.message}</p>}
                   </div>
-                  {errors.Weight && <p className="field-error">{errors.Weight.message}</p>}
+
+                  <div className="field-block">
+                    <div className={`pill-input-wrap ${errors.Role ? 'has-error' : ''}`}>
+                      <span className="input-icon-box" aria-hidden="true">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        </svg>
+                      </span>
+                      <select
+                        id="role"
+                        aria-label="Account Role"
+                        className="pill-input pill-select"
+                        {...register('Role')}
+                      >
+                        <option value="User">User</option>
+                        <option value="Admin">Admin</option>
+                      </select>
+                    </div>
+                    {errors.Role && <p className="field-error">{errors.Role.message}</p>}
+                  </div>
                 </div>
 
                 {/* FEEDBACK MESSAGE */}
