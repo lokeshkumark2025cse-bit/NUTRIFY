@@ -1,10 +1,10 @@
 import axios from 'axios'
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'https://nutrify-1-qajv.onrender.com'
+const API_BASE_URL = (import.meta.env.VITE_API_URL || 'https://nutrify-1-qajv.onrender.com').replace(/\/+$/, '')
 
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 10000,
+  timeout: 60000,
   headers: {
     'Content-Type':'application/json',
   },
@@ -77,7 +77,7 @@ export function extractErrorMessage(err, fallback = 'Something went wrong. Pleas
 
 // AUTH
 export async function loginApi({ email, password }) {
-  const response = await apiClient.post('/login', {
+  const response = await apiClient.post('/api/users/login', {
     Email: email,
     Password: password,
   })
@@ -85,7 +85,7 @@ export async function loginApi({ email, password }) {
 }
 
 export async function registerApi(userData) {
-  const response = await apiClient.post('/register', {
+  const response = await apiClient.post('/api/users/register', {
     Name: userData.Name,
     Age: userData.Age,
     Email: userData.Email,
@@ -99,7 +99,7 @@ export async function registerApi(userData) {
 
 // FOODS
 export async function fetchAllFoods() {
-  const response = await apiClient.get('/foods')
+  const response = await apiClient.get('/api/foods/foods')
   return Array.isArray(response.data) ? response.data : []
 }
 
@@ -108,18 +108,18 @@ export async function searchFoodsByName(name) {
   if (!trimmed) {
     return fetchAllFoods()
   }
-  const response = await apiClient.get(`/foods/${encodeURIComponent(trimmed)}`)
+  const response = await apiClient.get(`/api/foods/foods/${encodeURIComponent(trimmed)}`)
   return Array.isArray(response.data) ? response.data : []
 }
 
 // TRACKING
 export async function fetchTrackByDate(userId, yyyyMmDd) {
-  const response = await apiClient.get(`/mytrack/${encodeURIComponent(userId)}/${encodeURIComponent(yyyyMmDd)}`)
+  const response = await apiClient.get(`/api/tracks/mytrack/${encodeURIComponent(userId)}/${encodeURIComponent(yyyyMmDd)}`)
   return Array.isArray(response.data) ? response.data : []
 }
 
 export async function addFoodTrackApi({ userID, foodID, date, quantity }) {
-  const response = await apiClient.post('/addfoodTrack', {
+  const response = await apiClient.post('/api/tracks/addfoodTrack', {
     userID,
     foodID,
     date: toBackendTrackDate(date),
