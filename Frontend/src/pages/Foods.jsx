@@ -3,7 +3,7 @@ import nutrifyHero from '../assets/nutrify-hero.jpg'
 import TrackFoodModal from '../components/TrackFoodModal'
 import { extractErrorMessage, searchFoodsByName } from '../services/api'
 
-function Foods({ user, foods, foodsLoading, onRefreshFoods, onTrackedNavigate }) {
+function Foods({ user, foods, foodsLoading, onRefreshFoods, onTrackedNavigate, onNotify }) {
   const [searchTerm, setSearchTerm] = useState('')
   const [searchResults, setSearchResults] = useState(null)
   const [searching, setSearching] = useState(false)
@@ -48,6 +48,7 @@ function Foods({ user, foods, foodsLoading, onRefreshFoods, onTrackedNavigate })
   function handleTracked(loggedDate, message) {
     setTrackFood(null)
     setBanner(`${message} (${loggedDate})`)
+    onNotify?.(`${message} (${loggedDate})`, 'success')
   }
 
   return (

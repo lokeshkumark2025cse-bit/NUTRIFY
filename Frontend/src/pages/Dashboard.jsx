@@ -31,7 +31,7 @@ function shiftDate(yyyyMmDd, deltaDays) {
   return `${year}-${month}-${day}`
 }
 
-function Dashboard({ user, foods, foodsLoading, onOpenFoods, onSessionExpired }) {
+function Dashboard({ user, foods, foodsLoading, onOpenFoods, onSessionExpired, onNotify }) {
   const [selectedDate, setSelectedDate] = useState(getTodayInputDate)
   const [tracks, setTracks] = useState([])
   const [loading, setLoading] = useState(true)
@@ -109,6 +109,7 @@ function Dashboard({ user, foods, foodsLoading, onOpenFoods, onSessionExpired })
   function handleTracked(loggedDate, message) {
     setShowTrackModal(false)
     setBanner(message)
+    onNotify?.(`${message} (${loggedDate})`, 'success')
     setLoading(true)
     if (loggedDate !== selectedDate) {
       setSelectedDate(loggedDate)

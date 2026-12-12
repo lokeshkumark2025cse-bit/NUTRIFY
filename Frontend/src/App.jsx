@@ -5,6 +5,7 @@ import Navbar from './components/Navbar'
 import Dashboard from './pages/Dashboard'
 import Foods from './pages/Foods'
 import Admin from './pages/Admin'
+import ToastContainer from './components/ToastContainer'
 import { decodeJwtUser, extractErrorMessage, fetchAllFoods } from './services/api'
 import './styles/app.css'
 
@@ -43,6 +44,19 @@ function App() {
   }, [])
 
   const [foodsRefreshTick, setFoodsRefreshTick] = useState(0)
+  const [toasts, setToasts] = useState([])
+
+  const dismissToast = useCallback((id) => {
+    setToasts((prev) => prev.filter((t) => t.id !== id))
+  }, [])
+
+  const showToast = useCallback((message, type = 'success') => {
+    const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`
+    setToasts((prev) => [...prev.slice(-3), { id, message, type }])
+    setTimeout(() => {
+      setToasts((prev) => prev.filter((t) => t.id !== id))
+    }, 3600)
+  }, [])
 
   const loadFoods = useCallback(() => {
     setFoodsRefreshTick((t) => t + 1)
@@ -89,6 +103,7 @@ function App() {
     if (window.location.pathname !== '/') {
       window.history.pushState({}, '', '/')
     }
+    showToast('Welcome back to Nutrify!', 'success')
   }
 
   if (!user) {
@@ -119,29 +134,40 @@ function App() {
         </div>
       )}
 
-      {activeTab === 'dashboard' && (
-        <Dashboard
-          user={user}
-          foods={foods}
-          foodsLoading={foodsLoading}
-          onOpenFoods={() => setActiveTab('foods')}
-          onSessionExpired={handleLogout}
-        />
-      )}
+      <div key={activeTab} className="tab-stage">
+        {activeTab === 'dashboard' && (
+          <Dashboard
+            user={user}
+            foods={foods}
+            foodsLoading={foodsLoading}
+            onOpenFoods={() => setActiveTab('foods')}
+            onSessionExpired={handleLogout}
+            onNotify={showToast}
+          />
+        )}
 
-      {activeTab === 'foods' && (
-        <Foods
-          user={user}
-          foods={foods}
-          foodsLoading={foodsLoading}
-          onRefreshFoods={loadFoods}
-          onTrackedNavigate={() => setActiveTab('dashboard')}
-        />
-      )}
+        {activeTab === 'foods' && (
+          <Foods
+            user={user}
+            foods={foods}
+            foodsLoading={foodsLoading}
+            onRefreshFoods={loadFoods}
+            onTrackedNavigate={() => setActiveTab('dashboard')}
+            onNotify={showToast}
+          />
+        )}
 
-      {activeTab === 'admin' && user.role === 'Admin' && (
-        <Admin onFoodAdded={loadFoods} />
-      )}
+        {activeTab === 'admin' && user.role === 'Admin' && (
+          <Admin
+            onFoodAdded={() => {
+              loadFoods()
+              showToast('Food item added to catalog!', 'success')
+            }}
+          />
+        )}
+      </div>
+
+      <ToastContainer toasts={toasts} onDismiss={dismissToast} />
     </div>
   )
 }
