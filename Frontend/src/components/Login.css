@@ -491,6 +491,333 @@
   }
 }
 
+/* REGISTER LIVE ANIMATED PREVIEW */
+.reg-preview-col {
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 28px;
+}
+
+.reg-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(42px);
+  pointer-events: none;
+  opacity: 0.45;
+  animation: regOrbFloat 7s ease-in-out infinite alternate;
+}
+
+.reg-orb-1 {
+  width: 220px;
+  height: 220px;
+  background: rgba(23, 133, 130, 0.55);
+  top: -40px;
+  right: -40px;
+}
+
+.reg-orb-2 {
+  width: 190px;
+  height: 190px;
+  background: rgba(191, 161, 129, 0.35);
+  bottom: -40px;
+  left: -30px;
+  animation-delay: -3.2s;
+}
+
+@keyframes regOrbFloat {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(-14px, 18px) scale(1.12);
+  }
+}
+
+.reg-preview-stack {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: regSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes regSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reg-preview-header {
+  text-align: left;
+}
+
+.reg-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 9999px;
+  background: rgba(23, 133, 130, 0.18);
+  border: 1px solid rgba(23, 133, 130, 0.45);
+  color: #8ee5e1;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.reg-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #2ce6df;
+  box-shadow: 0 0 8px #2ce6df;
+  animation: regPulseDot 1.8s ease-in-out infinite;
+}
+
+@keyframes regPulseDot {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.45);
+    opacity: 0.55;
+  }
+}
+
+.reg-preview-title {
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: #f2f7fa;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+
+.reg-preview-sub {
+  font-size: 12.5px;
+  color: #9fb4c2;
+  line-height: 1.45;
+}
+
+.reg-metric-card,
+.reg-bmi-card {
+  border-radius: 18px;
+  background: rgba(10, 24, 40, 0.68);
+  border: 1px solid rgba(191, 161, 129, 0.2);
+  backdrop-filter: blur(10px);
+  padding: 18px;
+}
+
+.reg-metric-card {
+  display: grid;
+  grid-template-columns: 116px 1fr;
+  gap: 18px;
+  align-items: center;
+}
+
+.reg-ring-wrap {
+  position: relative;
+  width: 116px;
+  height: 116px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reg-ring-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.reg-ring-track {
+  fill: none;
+  stroke: rgba(184, 201, 212, 0.14);
+  stroke-width: 9;
+}
+
+.reg-ring-progress {
+  fill: none;
+  stroke: #178582;
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-dasharray: 314;
+  transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 0 8px rgba(23, 133, 130, 0.5));
+}
+
+.reg-ring-center {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.reg-ring-val {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #f2f7fa;
+  line-height: 1.1;
+}
+
+.reg-ring-unit {
+  font-size: 10.5px;
+  color: #9fb4c2;
+  margin-top: 2px;
+}
+
+.reg-macro-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reg-macro-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #b8c9d4;
+  margin-bottom: 4px;
+}
+
+.reg-macro-top strong {
+  color: #f2f7fa;
+  font-weight: 600;
+}
+
+.reg-bar-track,
+.reg-bmi-track {
+  height: 7px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.reg-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reg-bar-fill.protein {
+  background: linear-gradient(90deg, #178582, #2ce6df);
+}
+
+.reg-bar-fill.carbs {
+  background: linear-gradient(90deg, #bfa181, #e8cca8);
+}
+
+.reg-bar-fill.fats {
+  background: linear-gradient(90deg, #4b83b8, #7eb5ea);
+}
+
+.reg-bmi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.reg-bmi-label {
+  font-size: 12.5px;
+  color: #b8c9d4;
+  font-weight: 500;
+}
+
+.reg-bmi-badge {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #d6b88d;
+}
+
+.reg-bmi-badge.good {
+  background: rgba(23, 133, 130, 0.24);
+  color: #8ee5e1;
+}
+
+.reg-bmi-badge.warn {
+  background: rgba(191, 161, 129, 0.22);
+  color: #f0d3ae;
+}
+
+.reg-bmi-badge.alert {
+  background: rgba(214, 69, 69, 0.22);
+  color: #ffb4b4;
+}
+
+.reg-bmi-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #178582, #d6b88d);
+  transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reg-steps-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.reg-step-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(184, 201, 212, 0.14);
+  color: #8fa6b5;
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+
+.reg-step-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(184, 201, 212, 0.35);
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.reg-step-chip.done {
+  background: rgba(23, 133, 130, 0.18);
+  border-color: rgba(23, 133, 130, 0.55);
+  color: #e6f7f6;
+  transform: translateY(-2px);
+}
+
+.reg-step-chip.done .reg-step-dot {
+  background: #2ce6df;
+  transform: scale(1.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reg-orb,
+  .reg-preview-stack,
+  .reg-live-dot {
+    animation: none !important;
+  }
+}
+
 /* RESPONSIVE */
 @media (max-width: 900px) {
   .login-shell {

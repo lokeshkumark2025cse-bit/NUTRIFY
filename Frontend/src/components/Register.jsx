@@ -3,7 +3,6 @@ import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { extractErrorMessage, registerApi } from '../services/api'
-import nutrifyHero from '../assets/nutrify-hero.jpg'
 import './Login.css'
 
 const registerSchema = z.object({
@@ -38,10 +37,46 @@ function Register({ onSwitchToLogin }) {
     register,
     handleSubmit,
     reset,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(registerSchema),
   })
+
+  const [watchedName, watchedAge, watchedEmail, watchedPassword, watchedHeight, watchedWeight] =
+    watch(['Name', 'Age', 'Email', 'Password', 'Height', 'Weight'])
+
+  const ageNum = Number(watchedAge)
+  const heightNum = Number(watchedHeight)
+  const weightNum = Number(watchedWeight)
+
+  const hasValidMetrics = heightNum > 50 && weightNum > 20 && ageNum >= 16
+  const bmi = heightNum > 50 && weightNum > 20 ? +(weightNum / ((heightNum / 100) ** 2)).toFixed(1) : null
+  const bmiStatus =
+    bmi === null
+      ? { label: 'Enter height & weight', tone: 'neutral', pct: 18 }
+      : bmi < 18.5
+        ? { label: 'Underweight', tone: 'warn', pct: 30 }
+        : bmi < 25
+          ? { label: 'Healthy Range', tone: 'good', pct: 62 }
+          : bmi < 30
+            ? { label: 'Overweight', tone: 'warn', pct: 80 }
+            : { label: 'High BMI', tone: 'alert', pct: 94 }
+
+  const dailyCalories = hasValidMetrics
+    ? Math.round((10 * weightNum + 6.25 * heightNum - 5 * ageNum + 5) * 1.375)
+    : 2100
+
+  const proteinG = Math.round((dailyCalories * 0.28) / 4)
+  const carbsG = Math.round((dailyCalories * 0.45) / 4)
+  const fatG = Math.round((dailyCalories * 0.27) / 9)
+
+  const stepsDone = [
+    Boolean(watchedName?.trim().length >= 3),
+    Boolean(watchedEmail?.includes('@') && watchedPassword?.length >= 6),
+    Boolean(hasValidMetrics),
+  ]
+  const completedCount = stepsDone.filter(Boolean).length
 
   async function registerUser(userData) {
     setFeedback(null)
@@ -309,39 +344,109 @@ function Register({ onSwitchToLogin }) {
           </div>
         </section>
 
-        {/* RIGHT SHOWCASE COLUMN */}
-        <aside className="login-right-col" aria-label="Nutrify wellness preview">
-          <img
-            src={nutrifyHero}
-            alt="Fresh organic greens, avocado, and berries arranged in a ceramic bowl"
-            className="hero-artwork"
-          />
+        {/* RIGHT ANIMATED INTERACTIVE PREVIEW COLUMN */}
+        <aside className="login-right-col reg-preview-col" aria-label="Live nutrition profile preview">
+          <div className="reg-orb reg-orb-1" aria-hidden="true" />
+          <div className="reg-orb reg-orb-2" aria-hidden="true" />
 
-          <div className="ribbon-strip" aria-hidden="true">
-            Eat Mindfully &nbsp;✦&nbsp; Track Every Macro &nbsp;✦&nbsp; Fuel Your Body &nbsp;✦&nbsp; Live Better
-          </div>
+          <div className="reg-preview-stack">
+            <div className="reg-preview-header">
+              <span className="reg-live-pill">
+                <span className="reg-live-dot" aria-hidden="true" />
+                Live Profile Preview
+              </span>
+              <h2 className="reg-preview-title">
+                {watchedName?.trim() ? `Welcome, ${watchedName.trim()}` : 'Your Nutrition Blueprint'}
+              </h2>
+              <p className="reg-preview-sub">
+                {hasValidMetrics
+                  ? 'Estimated daily targets based on your body metrics'
+                  : 'Fill in your details on the left to see your live calorie & macro preview'}
+              </p>
+            </div>
 
-          <div className="glass-overlay-card">
-            <div className="glass-pills">
-              <div className="glass-pill">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M12 2v20" />
-                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+            {/* ANIMATED CALORIE RING & MACROS */}
+            <div className="reg-metric-card">
+              <div className="reg-ring-wrap">
+                <svg className="reg-ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+                  <circle className="reg-ring-track" cx="60" cy="60" r="50" />
+                  <circle
+                    className="reg-ring-progress"
+                    cx="60"
+                    cy="60"
+                    r="50"
+                    style={{
+                      strokeDashoffset: 314 - (314 * (completedCount === 0 ? 25 : completedCount * 33)) / 100,
+                    }}
+                  />
                 </svg>
-                <span>Macro Insights</span>
+                <div className="reg-ring-center">
+                  <span className="reg-ring-val">{dailyCalories}</span>
+                  <span className="reg-ring-unit">kcal / day</span>
+                </div>
               </div>
-              <div className="glass-pill">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
-                  <path d="M7 2v20" />
-                  <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
-                </svg>
-                <span>Daily Food Diary</span>
+
+              <div className="reg-macro-bars">
+                <div className="reg-macro-item">
+                  <div className="reg-macro-top">
+                    <span>Protein</span>
+                    <strong>{proteinG}g</strong>
+                  </div>
+                  <div className="reg-bar-track">
+                    <div className="reg-bar-fill protein" style={{ width: hasValidMetrics ? '72%' : '45%' }} />
+                  </div>
+                </div>
+
+                <div className="reg-macro-item">
+                  <div className="reg-macro-top">
+                    <span>Carbs</span>
+                    <strong>{carbsG}g</strong>
+                  </div>
+                  <div className="reg-bar-track">
+                    <div className="reg-bar-fill carbs" style={{ width: hasValidMetrics ? '84%' : '55%' }} />
+                  </div>
+                </div>
+
+                <div className="reg-macro-item">
+                  <div className="reg-macro-top">
+                    <span>Healthy Fats</span>
+                    <strong>{fatG}g</strong>
+                  </div>
+                  <div className="reg-bar-track">
+                    <div className="reg-bar-fill fats" style={{ width: hasValidMetrics ? '58%' : '35%' }} />
+                  </div>
+                </div>
               </div>
             </div>
-            <p className="glass-caption">
-              Guiding You Through Your Daily Nutrition Journey.
-            </p>
+
+            {/* LIVE BMI GAUGE */}
+            <div className="reg-bmi-card">
+              <div className="reg-bmi-top">
+                <span className="reg-bmi-label">Body Mass Index (BMI)</span>
+                <span className={`reg-bmi-badge ${bmiStatus.tone}`}>
+                  {bmi !== null ? `${bmi} · ${bmiStatus.label}` : bmiStatus.label}
+                </span>
+              </div>
+              <div className="reg-bmi-track">
+                <div className="reg-bmi-fill" style={{ width: `${bmiStatus.pct}%` }} />
+              </div>
+            </div>
+
+            {/* STEP CHECKLIST */}
+            <div className="reg-steps-row" aria-label="Signup progress">
+              <div className={`reg-step-chip ${stepsDone[0] ? 'done' : ''}`}>
+                <span className="reg-step-dot" />
+                <span>Name</span>
+              </div>
+              <div className={`reg-step-chip ${stepsDone[1] ? 'done' : ''}`}>
+                <span className="reg-step-dot" />
+                <span>Credentials</span>
+              </div>
+              <div className={`reg-step-chip ${stepsDone[2] ? 'done' : ''}`}>
+                <span className="reg-step-dot" />
+                <span>Body Metrics</span>
+              </div>
+            </div>
           </div>
         </aside>
       </div>
