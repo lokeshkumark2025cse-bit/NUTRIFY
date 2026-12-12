@@ -333,7 +333,7 @@
 
 .macro-card:hover::before,
 .macro-card.highlight:hover::before {
-  transform: translateY(0);
+  transform: translateY(calc(100% - var(--fill-pct, 0%)));
 }
 
 .macro-label,
@@ -362,6 +362,18 @@
   font-weight: 500;
   opacity: 0.8;
   margin-left: 3px;
+}
+
+.macro-goal {
+  font-size: 11px;
+  font-weight: 500;
+  color: #7e9fb3;
+  transition: color 0.2s ease;
+}
+
+.macro-card:hover .macro-goal,
+.macro-card.highlight:hover .macro-goal {
+  color: #f3dfc1;
 }
 
 /* CARDS & LISTS */

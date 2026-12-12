@@ -120,6 +120,14 @@ function Dashboard({ user, foods, foodsLoading, onOpenFoods, onSessionExpired })
   const greeting = getTimeGreeting()
   const displayName = getDisplayName(user?.email)
 
+  const macroCards = [
+    { key: 'calories', label: 'Calories', value: Math.round(totals.calories), unit: 'kcal', goal: 2000, highlight: true },
+    { key: 'protein', label: 'Protein', value: totals.protein.toFixed(1), unit: 'g', goal: 150 },
+    { key: 'carbs', label: 'Carbs', value: totals.carbs.toFixed(1), unit: 'g', goal: 250 },
+    { key: 'fats', label: 'Fats', value: totals.fats.toFixed(1), unit: 'g', goal: 70 },
+    { key: 'fiber', label: 'Fiber', value: totals.fiber.toFixed(1), unit: 'g', goal: 30 },
+  ]
+
   return (
     <div className="dashboard-theme">
       <main className="page-container">
@@ -183,41 +191,25 @@ function Dashboard({ user, foods, foodsLoading, onOpenFoods, onSessionExpired })
 
       {/* MACRO SUMMARY */}
       <section className="macro-grid" aria-label="Daily nutrition totals">
-        <div className="macro-card highlight">
-          <span className="macro-label">Calories</span>
-          <span className="macro-value">
-            {Math.round(totals.calories)}
-            <span className="macro-unit">kcal</span>
-          </span>
-        </div>
-        <div className="macro-card">
-          <span className="macro-label">Protein</span>
-          <span className="macro-value">
-            {totals.protein.toFixed(1)}
-            <span className="macro-unit">g</span>
-          </span>
-        </div>
-        <div className="macro-card">
-          <span className="macro-label">Carbs</span>
-          <span className="macro-value">
-            {totals.carbs.toFixed(1)}
-            <span className="macro-unit">g</span>
-          </span>
-        </div>
-        <div className="macro-card">
-          <span className="macro-label">Fats</span>
-          <span className="macro-value">
-            {totals.fats.toFixed(1)}
-            <span className="macro-unit">g</span>
-          </span>
-        </div>
-        <div className="macro-card">
-          <span className="macro-label">Fiber</span>
-          <span className="macro-value">
-            {totals.fiber.toFixed(1)}
-            <span className="macro-unit">g</span>
-          </span>
-        </div>
+        {macroCards.map((card) => {
+          const pct = Math.min(100, Math.max(0, ((totals[card.key] || 0) / card.goal) * 100))
+          return (
+            <div
+              key={card.key}
+              className={`macro-card${card.highlight ? ' highlight' : ''}`}
+              style={{ '--fill-pct': `${pct.toFixed(1)}%` }}
+            >
+              <span className="macro-label">{card.label}</span>
+              <span className="macro-value">
+                {card.value}
+                <span className="macro-unit">{card.unit}</span>
+              </span>
+              <span className="macro-goal">
+                {Math.round(pct)}% of {card.goal} {card.unit}
+              </span>
+            </div>
+          )
+        })}
       </section>
 
       {/* LOGGED FOODS LIST */}
