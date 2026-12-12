@@ -1,14 +1,19 @@
-/* SHARED APP SHELL & NEON BLACK + GREEN THEME */
+/* SHARED APP SHELL & MIDNIGHT TEAL THEME */
 .app-shell {
   min-height: 100svh;
   background: radial-gradient(
-      circle at 88% 10%,
-      rgba(21, 232, 81, 0.22) 0%,
-      rgba(10, 24, 14, 0.94) 38%,
-      #050806 82%
+      circle at 88% 8%,
+      rgba(23, 133, 130, 0.24) 0%,
+      rgba(12, 30, 48, 0.94) 42%,
+      #060f1a 86%
     ),
-    #050806;
-  color: #effef3;
+    radial-gradient(
+      circle at 12% 85%,
+      rgba(191, 161, 129, 0.09) 0%,
+      transparent 45%
+    ),
+    #060f1a;
+  color: #f0f6fa;
   display: flex;
   flex-direction: column;
   animation: dashboardEnter 0.4s ease-out;
@@ -32,12 +37,12 @@
   z-index: 30;
   background: linear-gradient(
     180deg,
-    rgba(6, 14, 9, 0.88) 0%,
-    rgba(10, 26, 15, 0.45) 70%,
-    rgba(10, 26, 15, 0) 100%
+    rgba(6, 15, 26, 0.9) 0%,
+    rgba(10, 24, 40, 0.55) 70%,
+    rgba(10, 24, 40, 0) 100%
   );
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .top-nav-inner {
@@ -66,8 +71,8 @@
 }
 
 .top-nav .brand-icon {
-  background-color: #15e851;
-  color: #041609;
+  background-color: #178582;
+  color: #ffffff;
 }
 
 .nav-links {
@@ -79,24 +84,24 @@
 .nav-tab {
   border: none;
   background: transparent;
-  color: #9dc2a8;
+  color: #9bb3c4;
   font-size: 13.5px;
   font-weight: 600;
   padding: 8px 16px;
   border-radius: 9999px;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .nav-tab:hover {
-  background-color: rgba(21, 232, 81, 0.12);
-  color: #f3fff6;
-  box-shadow: 0 0 14px rgba(21, 232, 81, 0.25);
+  background-color: rgba(23, 133, 130, 0.16);
+  color: #f0f6fa;
+  box-shadow: 0 0 14px rgba(23, 133, 130, 0.22);
 }
 
 .nav-tab.active {
-  background: linear-gradient(135deg, #15e851 0%, #3bf57c 100%);
-  color: #041609;
+  background: linear-gradient(135deg, #178582 0%, #22b8af 100%);
+  color: #ffffff;
 }
 
 .nav-user-area {
@@ -109,18 +114,18 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background-color: rgba(21, 232, 81, 0.1);
-  border: 1px solid rgba(21, 232, 81, 0.26);
+  background-color: rgba(23, 133, 130, 0.14);
+  border: 1px solid rgba(191, 161, 129, 0.28);
   padding: 5px 12px;
   border-radius: 9999px;
   font-size: 12.5px;
   font-weight: 500;
-  color: #e6faec;
+  color: #e6f2f8;
 }
 
 .role-pill {
-  background-color: rgba(21, 232, 81, 0.22);
-  color: #5cff8d;
+  background-color: rgba(214, 184, 141, 0.2);
+  color: #d6b88d;
   font-size: 10.5px;
   font-weight: 700;
   padding: 2px 7px;
@@ -129,9 +134,9 @@
 }
 
 .nav-logout-btn {
-  border: 1px solid rgba(21, 232, 81, 0.32);
-  background-color: #0b140e;
-  color: #e6faec;
+  border: 1px solid rgba(191, 161, 129, 0.28);
+  background-color: rgba(13, 28, 44, 0.85);
+  color: #e6f2f8;
   font-size: 12.5px;
   font-weight: 600;
   padding: 7px 14px;
@@ -141,9 +146,9 @@
 }
 
 .nav-logout-btn:hover {
-  background-color: #122418;
-  border-color: #15e851;
-  box-shadow: 0 0 14px rgba(21, 232, 81, 0.28);
+  background-color: rgba(23, 133, 130, 0.22);
+  border-color: #22b8af;
+  box-shadow: 0 0 14px rgba(23, 133, 130, 0.24);
 }
 
 /* MAIN PAGE CONTAINER */
@@ -180,12 +185,12 @@
   font-size: clamp(1.5rem, 2.4vw, 2rem);
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: #f3fff6;
+  color: #f0f6fa;
 }
 
 .page-subtitle {
   font-size: 13.5px;
-  color: #9dc2a8;
+  color: #9bb3c4;
   margin-top: 4px;
 }
 
@@ -199,19 +204,19 @@
   padding: 0 20px;
   border: none;
   border-radius: 9999px;
-  background: linear-gradient(135deg, #15e851 0%, #3bf57c 100%);
-  color: #041609;
+  background: linear-gradient(135deg, #178582 0%, #22b8af 100%);
+  color: #ffffff;
   font-size: 13.5px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 4px 18px rgba(21, 232, 81, 0.25);
-  transition: background 0.18s ease, transform 0.12s ease;
+  box-shadow: 0 4px 18px rgba(23, 133, 130, 0.28);
+  transition: background 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: linear-gradient(135deg, #2bff67 0%, #5eff98 100%);
+  background: linear-gradient(135deg, #1c9b97 0%, #2dd4bf 100%);
   transform: translateY(-1px);
-  box-shadow: 0 0 22px rgba(21, 232, 81, 0.52);
+  box-shadow: 0 0 22px rgba(34, 184, 175, 0.42);
 }
 
 .btn-primary:disabled {
@@ -226,10 +231,10 @@
   gap: 6px;
   height: 40px;
   padding: 0 16px;
-  border: 1px solid rgba(21, 232, 81, 0.3);
+  border: 1px solid rgba(191, 161, 129, 0.28);
   border-radius: 9999px;
-  background-color: #0b140e;
-  color: #e6faec;
+  background-color: rgba(13, 28, 44, 0.85);
+  color: #e6f2f8;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -237,9 +242,9 @@
 }
 
 .btn-secondary:hover {
-  background-color: #112217;
-  border-color: rgba(21, 232, 81, 0.65);
-  box-shadow: 0 0 12px rgba(21, 232, 81, 0.2);
+  background-color: rgba(23, 133, 130, 0.18);
+  border-color: rgba(34, 184, 175, 0.6);
+  box-shadow: 0 0 12px rgba(23, 133, 130, 0.2);
 }
 
 /* DATE CONTROLS */
@@ -252,12 +257,12 @@
 
 .date-input {
   height: 40px;
-  border: 1.5px solid rgba(21, 232, 81, 0.3);
+  border: 1.5px solid rgba(191, 161, 129, 0.28);
   border-radius: 9999px;
   padding: 0 14px;
   font-size: 13.5px;
-  color: #e6faec;
-  background-color: #0b140e;
+  color: #e6f2f8;
+  background-color: rgba(13, 28, 44, 0.85);
   color-scheme: dark;
   outline: none;
   transition: border-color 0.15s ease-out, box-shadow 0.15s ease-out;
@@ -265,8 +270,8 @@
 
 .date-input:hover,
 .date-input:focus {
-  border-color: #15e851;
-  box-shadow: 0 0 12px rgba(21, 232, 81, 0.22);
+  border-color: #22b8af;
+  box-shadow: 0 0 12px rgba(23, 133, 130, 0.22);
 }
 
 /* NUTRITION SUMMARY GRID */
@@ -281,32 +286,32 @@
 .macro-card.highlight {
   background: linear-gradient(
     145deg,
-    #060a07 0%,
-    #0c1e12 52%,
-    rgba(21, 232, 81, 0.42) 100%
+    rgba(10, 22, 36, 0.94) 0%,
+    rgba(15, 36, 54, 0.92) 58%,
+    rgba(23, 133, 130, 0.28) 100%
   );
-  border: 1px solid rgba(21, 232, 81, 0.42);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(21, 232, 81, 0.18);
+  border: 1px solid rgba(23, 133, 130, 0.34);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.06);
   border-radius: 20px;
   padding: 18px 20px;
   display: flex;
   flex-direction: column;
   gap: 6px;
-  color: #f4fff7;
+  color: #f0f6fa;
   transition: transform 0.16s ease-out, border-color 0.16s ease-out, box-shadow 0.16s ease-out, background 0.16s ease-out;
 }
 
 .macro-card:hover,
 .macro-card.highlight:hover {
   transform: translateY(-3px);
-  border-color: #ff2a4b;
+  border-color: #d6b88d;
   background: linear-gradient(
     145deg,
-    #0b0607 0%,
-    #24090e 52%,
-    rgba(255, 42, 75, 0.48) 100%
+    rgba(13, 28, 44, 0.96) 0%,
+    rgba(22, 46, 66, 0.94) 55%,
+    rgba(191, 161, 129, 0.24) 100%
   );
-  box-shadow: 0 0 24px rgba(255, 42, 75, 0.45), inset 0 1px 0 rgba(255, 90, 115, 0.35);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 18px rgba(214, 184, 141, 0.22);
 }
 
 .macro-label,
@@ -315,13 +320,13 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #4eff84;
+  color: #5eead4;
   transition: color 0.16s ease-out;
 }
 
 .macro-card:hover .macro-label,
 .macro-card.highlight:hover .macro-label {
-  color: #ff6b81;
+  color: #d6b88d;
 }
 
 .macro-value {
@@ -339,21 +344,21 @@
 
 /* CARDS & LISTS */
 .surface-card {
-  background: linear-gradient(160deg, #09100b 0%, #0c1710 100%);
-  border: 1px solid rgba(21, 232, 81, 0.24);
+  background: linear-gradient(160deg, rgba(11, 25, 40, 0.92) 0%, rgba(8, 18, 29, 0.96) 100%);
+  border: 1px solid rgba(191, 161, 129, 0.2);
   border-radius: 22px;
   padding: 22px 24px;
   transition: border-color 0.18s ease-out;
 }
 
 .surface-card:hover {
-  border-color: rgba(21, 232, 81, 0.42);
+  border-color: rgba(23, 133, 130, 0.45);
 }
 
 .section-heading {
   font-size: 1.05rem;
   font-weight: 700;
-  color: #f3fff6;
+  color: #f0f6fa;
   margin-bottom: 16px;
   display: flex;
   align-items: center;
@@ -374,16 +379,16 @@
   gap: 16px;
   padding: 14px 16px;
   border-radius: 16px;
-  background-color: #0d1911;
-  border: 1px solid rgba(21, 232, 81, 0.18);
+  background-color: rgba(13, 30, 48, 0.85);
+  border: 1px solid rgba(23, 133, 130, 0.22);
   transition: transform 0.15s ease-out, border-color 0.15s ease-out, background-color 0.15s ease-out, box-shadow 0.15s ease-out;
 }
 
 .track-item:hover {
   transform: translateY(-2px);
-  background-color: #112217;
-  border-color: rgba(21, 232, 81, 0.55);
-  box-shadow: 0 6px 20px rgba(21, 232, 81, 0.14);
+  background-color: rgba(18, 40, 62, 0.92);
+  border-color: rgba(34, 184, 175, 0.55);
+  box-shadow: 0 6px 20px rgba(23, 133, 130, 0.16);
 }
 
 .track-item-left {
@@ -431,9 +436,9 @@
 }
 
 .cal-badge {
-  background-color: rgba(21, 232, 81, 0.2);
-  color: #5cff8d;
-  border: 1px solid rgba(21, 232, 81, 0.45);
+  background-color: rgba(23, 133, 130, 0.22);
+  color: #5eead4;
+  border: 1px solid rgba(23, 133, 130, 0.48);
   font-weight: 700;
   padding: 4px 10px;
   border-radius: 9999px;
@@ -816,76 +821,81 @@
   background: transparent;
 }
 
-/* FOODS PAGE: BLACK + NAVY + RED NEON MIXED THEME */
+/* FOODS PAGE: BOTANICAL OBSIDIAN + WARM AMBER + TEAL THEME */
 .foods-theme {
   flex: 1;
   width: 100%;
   background: radial-gradient(
-      circle at 86% 12%,
-      rgba(255, 36, 72, 0.25) 0%,
-      rgba(10, 21, 43, 0.94) 42%,
-      #04060b 85%
+      circle at 86% 10%,
+      rgba(214, 184, 141, 0.16) 0%,
+      rgba(11, 24, 34, 0.95) 42%,
+      #060d14 86%
     ),
-    #04060b;
-  color: #f4f6fb;
+    radial-gradient(
+      circle at 10% 82%,
+      rgba(23, 133, 130, 0.16) 0%,
+      transparent 48%
+    ),
+    #060d14;
+  color: #f3f7fa;
 }
 
 .foods-theme .page-subtitle,
 .foods-theme .food-card-cat,
 .foods-theme .mini-stat-lbl,
 .foods-theme .empty-state {
-  color: #9fb0cc;
+  color: #9cb2c2;
 }
 
 .foods-theme .search-input,
 .foods-theme .filter-pill,
 .foods-theme .btn-secondary {
-  background-color: #080e1c;
-  border-color: rgba(255, 42, 75, 0.32);
-  color: #e9eef8;
+  background-color: rgba(11, 24, 36, 0.88);
+  border-color: rgba(214, 184, 141, 0.26);
+  color: #eaf2f7;
 }
 
 .foods-theme .search-input::placeholder {
-  color: #7c8fae;
+  color: #7c93a6;
 }
 
 .foods-theme .search-input:focus,
 .foods-theme .btn-secondary:hover {
-  border-color: #ff2a4b;
-  background-color: #0e1830;
-  box-shadow: 0 0 12px rgba(255, 42, 75, 0.25);
+  border-color: #d6b88d;
+  background-color: rgba(16, 34, 50, 0.94);
+  box-shadow: 0 0 12px rgba(214, 184, 141, 0.22);
 }
 
 .foods-theme .filter-pill.active,
 .foods-theme .btn-primary {
-  background: linear-gradient(135deg, #ff2a4b 0%, #ff5c77 100%);
-  border-color: #ff2a4b;
-  color: #ffffff;
-  box-shadow: 0 4px 18px rgba(255, 42, 75, 0.32);
+  background: linear-gradient(135deg, #d6b88d 0%, #bfa181 100%);
+  border-color: #d6b88d;
+  color: #08131f;
+  box-shadow: 0 4px 18px rgba(214, 184, 141, 0.24);
 }
 
 .foods-theme .btn-primary:hover:not(:disabled) {
-  background: linear-gradient(135deg, #ff3d5c 0%, #ff7088 100%);
-  box-shadow: 0 0 22px rgba(255, 42, 75, 0.52);
+  background: linear-gradient(135deg, #e5caa3 0%, #cfb293 100%);
+  box-shadow: 0 0 22px rgba(214, 184, 141, 0.42);
 }
 
 .foods-theme .food-card,
 .foods-theme .surface-card {
-  background: linear-gradient(160deg, #070b14 0%, #0d172c 100%);
-  border-color: rgba(255, 42, 75, 0.26);
+  background: linear-gradient(160deg, rgba(12, 26, 39, 0.94) 0%, rgba(8, 18, 28, 0.98) 100%);
+  border-color: rgba(214, 184, 141, 0.2);
   border-radius: 24px;
   transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background 0.16s ease;
 }
 
 .foods-theme .food-card:hover {
-  background: #040508;
-  border-color: rgba(255, 42, 75, 0.55);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65), 0 0 10px rgba(255, 42, 75, 0.14);
+  background: linear-gradient(160deg, rgba(15, 32, 48, 0.96) 0%, rgba(10, 22, 34, 0.98) 100%);
+  border-color: rgba(214, 184, 141, 0.52);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52), 0 0 14px rgba(214, 184, 141, 0.14);
 }
 
 .foods-theme .food-card-macros {
-  background-color: #050811;
-  border-color: rgba(255, 42, 75, 0.18);
+  background-color: rgba(6, 14, 22, 0.9);
+  border-color: rgba(23, 133, 130, 0.24);
 }
 
 /* ADMIN PAGE: MIDNIGHT + BLUE + CYAN THEME */
